@@ -34,7 +34,7 @@ libcore.a:
 
 
 build: libcore.a
-	$(AR) -rcs $(TARGET_DIR)/$(LIB_NAME).a $(DEPS_DIR)/*.a $(OBJS_DIR)/*.o
+	$(AR) -rcs -lcore -lm $(TARGET_DIR)/$(LIB_NAME).a $(DEPS_DIR)/*.a $(OBJS_DIR)/*.o
 
 b: build
 
