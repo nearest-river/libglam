@@ -27,14 +27,13 @@ libcore.a:
 	make -C $(LIBCORE_DIR)
 	cp $(LIBCORE_DIR)/libcore.a $(DEPS_DIR)
 
+f32.o: $(SRC)/f32/*.c $(SRC)/f32/*.h
+	$(call compile_obj,$(SRC)/f32/*.c)
 
 
 
-
-
-
-build: libcore.a
-	$(AR) -rcs -lcore -lm $(TARGET_DIR)/$(LIB_NAME).a $(DEPS_DIR)/*.a $(OBJS_DIR)/*.o
+build: libcore.a f32.o
+	$(AR) -rcs $(TARGET_DIR)/$(LIB_NAME).a $(DEPS_DIR)/*.a $(OBJS_DIR)/*.o
 
 b: build
 
