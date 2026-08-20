@@ -21,9 +21,9 @@ async function main() {
   await Promise.all(tasks);
 }
 
-async function compile(cc: string,file: string,out_dir: string,cflags: string[]): Promise<Deno.CommandStatus> {
+async function compile(cc: string,file: string,out: string,cflags: string[]): Promise<Deno.CommandStatus> {
   const process=new Deno.Command(cc,{
-    args: ["-c",file,"-o",out_dir,...cflags],
+    args: ["-c",file,"-o",out,...cflags],
   }).spawn();
 
   return await process.status;

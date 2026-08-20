@@ -18,6 +18,10 @@ define compile_obj
 	deno --allow-run=$(CC) ./scripts/compile.ts --out-dir $(OBJS_DIR) $1 -- $(CFLAGS)
 endef
 
+define run_test
+	deno --allow-run --allow-read=$(TESTS_DIR) ./scripts/run_test.ts --out-dir $(TARGET_DIR)/tests $1 -- $(CFLAGS) -L$(TARGET_DIR) -l$(NAME)
+endef
+
 
 _INIT_TARGET_DIR:=$(shell ./scripts/init_target_dir.sh $(TARGET_DIR))
 
@@ -37,6 +41,11 @@ build: libcore.a f32.o
 
 b: build
 
+test: build $(TESTS_DIR)/*.c
+	$(call run_test,$(filter-out $@,$(MAKECMDGOALS)))
+
+%:
+	@:
 
 clean:
 	rm -rf $(TARGET_DIR)
