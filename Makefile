@@ -1,5 +1,5 @@
 
-NAME=glam
+NAME=sunflower
 LIB_NAME=lib$(NAME)
 
 SRC=src
